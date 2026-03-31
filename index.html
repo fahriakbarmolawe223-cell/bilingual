@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlipMate Bilingual Cards</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow background-glow-left"></div>
+    <div class="background-glow background-glow-right"></div>
+
+    <main class="app-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Game Pertemanan Inggris-Indonesia</p>
+        <h1>FlipMate</h1>
+        <p class="hero-copy">
+          Main bergantian, baca kartu, lalu temanmu menebak terjemahannya.
+          Arah bahasa muncul acak, deck selalu bervariasi, dan skor langsung
+          tercatat untuk dua tim.
+        </p>
+      </section>
+
+      <section class="setup-panel panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Atur permainan</p>
+            <h2>Mode game</h2>
+          </div>
+          <button id="newGameBtn" class="button button-primary">Mulai Game Baru</button>
+        </div>
+
+        <div class="setup-grid">
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="difficultySelect">
+              <option value="all">Campur semua</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Panjang teks</span>
+            <select id="lengthSelect">
+              <option value="all">Campur semua</option>
+              <option value="short">Pendek</option>
+              <option value="medium">Sedang</option>
+              <option value="long">Panjang</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Arah bahasa</span>
+            <select id="directionSelect">
+              <option value="random">Acak per kartu</option>
+              <option value="en-to-id">Inggris ke Indonesia</option>
+              <option value="id-to-en">Indonesia ke Inggris</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Jumlah ronde</span>
+            <input id="roundCountInput" type="number" min="5" max="30" step="1" value="10" />
+          </label>
+
+          <label class="field">
+            <span>Durasi per kartu</span>
+            <select id="timerSelect">
+              <option value="20">20 detik</option>
+              <option value="30" selected>30 detik</option>
+              <option value="45">45 detik</option>
+              <option value="60">60 detik</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Gaya deck</span>
+            <select id="themeSelect">
+              <option value="mixed">Campur tema</option>
+              <option value="hangout">Nongkrong</option>
+              <option value="daily">Sehari-hari</option>
+              <option value="travel">Jalan-jalan</option>
+              <option value="work">Sekolah & kerja</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <section class="panel scoreboard-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Scoreboard</p>
+              <h2>Dua tim</h2>
+            </div>
+            <p id="bestScoreBadge" class="badge">Best session: 0</p>
+          </div>
+
+          <div class="scoreboard-grid">
+            <article class="score-card score-card-a">
+              <label class="score-name-label" for="teamAName">Nama tim A</label>
+              <input id="teamAName" class="team-name-input" type="text" maxlength="18" value="Tim A" />
+              <p id="teamAScore" class="score-value">0</p>
+              <p id="teamAStats" class="score-meta">Belum ada poin</p>
+            </article>
+
+            <article class="score-card score-card-b">
+              <label class="score-name-label" for="teamBName">Nama tim B</label>
+              <input id="teamBName" class="team-name-input" type="text" maxlength="18" value="Tim B" />
+              <p id="teamBScore" class="score-value">0</p>
+              <p id="teamBStats" class="score-meta">Belum ada poin</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel card-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Kartu aktif</p>
+              <h2>Ronde berjalan</h2>
+            </div>
+            <div class="status-group">
+              <p id="roundBadge" class="badge">Ronde 0 / 0</p>
+              <p id="timerBadge" class="badge badge-hot">30 detik</p>
+            </div>
+          </div>
+
+          <div id="gameCard" class="game-card idle">
+            <div class="card-topline">
+              <span id="cardTheme" class="badge">Tema campur</span>
+              <span id="cardDifficulty" class="badge">Difficulty</span>
+            </div>
+
+            <p id="cardDirection" class="card-direction">
+              Pilih mode lalu mulai game baru untuk membuka kartu pertama.
+            </p>
+            <h3 id="cardPrompt" class="card-prompt">Siap main?</h3>
+            <p id="cardHint" class="card-hint">
+              Arah bahasa akan muncul acak, lalu jawaban bisa dibuka setelah temanmu menebak.
+            </p>
+
+            <div class="answer-box">
+              <p class="answer-label">Jawaban</p>
+              <p id="cardAnswer" class="card-answer hidden-answer">Tekan "Tampilkan Jawaban"</p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="revealBtn" class="button button-secondary" disabled>
+              Tampilkan Jawaban
+            </button>
+            <button id="teamABtn" class="button button-success" disabled>
+              Poin Tim A
+            </button>
+            <button id="teamBBtn" class="button button-warning" disabled>
+              Poin Tim B
+            </button>
+            <button id="skipBtn" class="button button-ghost" disabled>
+              Lewati
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Riwayat ronde</p>
+            <h2>Jejak permainan</h2>
+          </div>
+          <button id="resetScoreBtn" class="button button-ghost">Reset Skor</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <p class="empty-state">Riwayat ronde akan muncul di sini.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
